@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -13,6 +14,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -32,18 +35,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Button btnOpenDocument =
-                findViewById(R.id.btnOpenDocument);
+        Button btnOpenDocument = findViewById(R.id.btnOpenDocument);
 
-        recyclerRecent =
-                findViewById(R.id.recyclerRecent);
+        recyclerRecent = findViewById(R.id.recyclerRecent);
+        tvNoRecent = findViewById(R.id.tvNoRecent);
 
-        tvNoRecent =
-                findViewById(R.id.tvNoRecent);
-
-        recyclerRecent.setLayoutManager(
-                new LinearLayoutManager(this)
-        );
+        recyclerRecent.setLayoutManager(new LinearLayoutManager(this));
 
         openDocumentLauncher =
                 registerForActivityResult(
@@ -55,11 +52,9 @@ public class MainActivity extends AppCompatActivity {
                         }
                 );
 
-        btnOpenDocument.setOnClickListener(v -> {
-            openDocumentLauncher.launch(
-                    new String[]{"*/*"}
-            );
-        });
+        btnOpenDocument.setOnClickListener(v ->
+                openDocumentLauncher.launch(new String[]{"*/*"})
+        );
 
         loadRecentDocuments();
     }
@@ -74,116 +69,99 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadRecentDocuments() {
-
         databaseExecutor.execute(() -> {
-
             AppDatabase database =
-                    AppDatabase.getInstance(
-                            getApplicationContext()
-                    );
+                    AppDatabase.getInstance(getApplicationContext());
 
             List<RecentDocument> documents =
-                    database
-                            .recentDocumentDao()
-                            .getAll();
+                    database.recentDocumentDao().getAll();
 
             runOnUiThread(() -> {
-
                 if (documents.isEmpty()) {
-
-                    tvNoRecent.setVisibility(
-                            View.VISIBLE
-                    );
-
-                    recyclerRecent.setVisibility(
-                            View.GONE
-                    );
-
+                    tvNoRecent.setVisibility(View.VISIBLE);
+                    recyclerRecent.setVisibility(View.GONE);
                 } else {
+                    tvNoRecent.setVisibility(View.GONE);
+                    recyclerRecent.setVisibility(View.VISIBLE);
 
-                    tvNoRecent.setVisibility(
-                            View.GONE
-                    );
-
-                    recyclerRecent.setVisibility(
-                            View.VISIBLE
-                    );
-
-                    RecentDocumentAdapter adapter =
+                    recyclerRecent.setAdapter(
                             new RecentDocumentAdapter(
                                     documents,
                                     this::openRecentDocument
-                            );
-
-                    recyclerRecent.setAdapter(
-                            adapter
+                            )
                     );
                 }
             });
         });
     }
 
-    private void openRecentDocument(
-            RecentDocument document
-    ) {
-
+    private void openRecentDocument(RecentDocument document) {
         DocumentTypeResolver.DocumentType type =
                 DocumentTypeResolver.resolve(
                         document.getExtension(),
                         document.getMimeType()
                 );
 
-        Intent intent =
-                new Intent(
-                        this,
-                        ViewerActivity.class
-                );
+        databaseExecutor.execute(() -> {
+            boolean accessible = isUriAccessible(document.getUri());
 
-        intent.putExtra(
-                "document_uri",
-                document.getUri()
-        );
-
-        intent.putExtra(
-                "document_name",
-                document.getName()
-        );
-
-        intent.putExtra(
-                "document_type",
-                type.name()
-        );
-
-        startActivity(intent);
+            runOnUiThread(() -> {
+                if (accessible) {
+                    startViewer(
+                            document.getUri(),
+                            document.getName(),
+                            type
+                    );
+                } else {
+                    Toast.makeText(
+                            this,
+                            "Não foi possível acessar este arquivo. "
+                                    + "Ele pode ter sido movido ou apagado.",
+                            Toast.LENGTH_LONG
+                    ).show();
+                }
+            });
+        });
     }
 
     private void handleDocument(Uri uri) {
-
         try {
-            getContentResolver()
-                    .takePersistableUriPermission(
-                            uri,
-                            Intent.FLAG_GRANT_READ_URI_PERMISSION
-                    );
-
+            getContentResolver().takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+            );
         } catch (SecurityException e) {
-
             android.util.Log.w(
                     "DocReader",
-                    "Não foi possível manter permissão para URI: "
-                            + uri,
+                    "Não foi possível manter permissão para URI: " + uri,
                     e
             );
         }
 
-        String fileName =
-                getFileName(uri);
+        String fileName = getFileName(uri);
+        String mimeType = getContentResolver().getType(uri);
+        String extension = getFileExtension(fileName);
 
-        String mimeType =
-                getContentResolver().getType(uri);
+        DocumentTypeResolver.DocumentType type =
+                DocumentTypeResolver.resolve(extension, mimeType);
 
-        String extension =
-                getFileExtension(fileName);
+        android.util.Log.d(
+                "DocReader",
+                "Nome: " + fileName
+                        + " | MIME: " + mimeType
+                        + " | Extensão: " + extension
+                        + " | Tipo: " + type
+        );
+
+        if (!isViewable(type)) {
+            Toast.makeText(
+                    this,
+                    "Formato não suportado ainda: "
+                            + (extension.isEmpty() ? "desconhecido" : "." + extension),
+                    Toast.LENGTH_LONG
+            ).show();
+            return;
+        }
 
         RecentDocument document =
                 new RecentDocument(
@@ -195,140 +173,86 @@ public class MainActivity extends AppCompatActivity {
                         0f
                 );
 
-        databaseExecutor.execute(() -> {
-
-            AppDatabase database =
-                    AppDatabase.getInstance(
-                            getApplicationContext()
-                    );
-
-            database
-                    .recentDocumentDao()
-                    .insert(document);
-        });
-
-        DocumentTypeResolver.DocumentType type =
-                DocumentTypeResolver.resolve(
-                        document.getExtension(),
-                        document.getMimeType()
-                );
-
-        android.util.Log.d(
-                "DocReader",
-                "Nome: "
-                        + document.getName()
-                        + " | MIME: "
-                        + document.getMimeType()
-                        + " | Extensão: "
-                        + document.getExtension()
-                        + " | Tipo: "
-                        + type
+        databaseExecutor.execute(() ->
+                AppDatabase.getInstance(getApplicationContext())
+                        .recentDocumentDao()
+                        .insert(document)
         );
 
-        Intent intent =
-                new Intent(
-                        this,
-                        ViewerActivity.class
-                );
+        startViewer(document.getUri(), document.getName(), type);
+    }
 
-        intent.putExtra(
-                "document_uri",
-                document.getUri()
-        );
+    private boolean isViewable(DocumentTypeResolver.DocumentType type) {
+        return type == DocumentTypeResolver.DocumentType.TEXT
+                || type == DocumentTypeResolver.DocumentType.MARKDOWN
+                || type == DocumentTypeResolver.DocumentType.PDF;
+    }
 
-        intent.putExtra(
-                "document_name",
-                document.getName()
-        );
+    private boolean isUriAccessible(String uriString) {
+        try (InputStream inputStream =
+                     getContentResolver().openInputStream(Uri.parse(uriString))) {
+            return inputStream != null;
+        } catch (IOException | SecurityException | IllegalArgumentException e) {
+            return false;
+        }
+    }
 
-        intent.putExtra(
-                "document_type",
-                type.name()
-        );
-
+    private void startViewer(
+            String uri,
+            String name,
+            DocumentTypeResolver.DocumentType type
+    ) {
+        Intent intent = new Intent(this, ViewerActivity.class);
+        intent.putExtra("document_uri", uri);
+        intent.putExtra("document_name", name);
+        intent.putExtra("document_type", type.name());
         startActivity(intent);
     }
 
     private String getFileName(Uri uri) {
-
         String fileName = null;
 
-        if ("content".equals(
-                uri.getScheme()
-        )) {
+        if ("content".equals(uri.getScheme())) {
+            try (android.database.Cursor cursor =
+                         getContentResolver().query(uri, null, null, null, null)) {
 
-            try (
-                    android.database.Cursor cursor =
-                            getContentResolver()
-                                    .query(
-                                            uri,
-                                            null,
-                                            null,
-                                            null,
-                                            null
-                                    )
-            ) {
-
-                if (
-                        cursor != null
-                                && cursor.moveToFirst()
-                ) {
-
+                if (cursor != null && cursor.moveToFirst()) {
                     int nameIndex =
                             cursor.getColumnIndex(
-                                    android.provider
-                                            .OpenableColumns
-                                            .DISPLAY_NAME
+                                    android.provider.OpenableColumns.DISPLAY_NAME
                             );
 
                     if (nameIndex >= 0) {
-                        fileName =
-                                cursor.getString(
-                                        nameIndex
-                                );
+                        fileName = cursor.getString(nameIndex);
                     }
                 }
             }
         }
 
         if (fileName == null) {
-            fileName =
-                    uri.getLastPathSegment();
+            fileName = uri.getLastPathSegment();
         }
 
         return fileName;
     }
 
-    private String getFileExtension(
-            String fileName
-    ) {
-
+    private String getFileExtension(String fileName) {
         if (fileName == null) {
             return "";
         }
 
-        int dotIndex =
-                fileName.lastIndexOf('.');
+        int dotIndex = fileName.lastIndexOf('.');
 
-        if (
-                dotIndex == -1
-                        || dotIndex
-                        == fileName.length() - 1
-        ) {
+        if (dotIndex == -1 || dotIndex == fileName.length() - 1) {
             return "";
         }
 
-        return fileName
-                .substring(
-                        dotIndex + 1
-                )
-                .toLowerCase();
+        return fileName.substring(dotIndex + 1).toLowerCase();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-
         databaseExecutor.shutdown();
     }
 }
