@@ -1,3 +1,106 @@
 <resources>
     <string name="app_name">DocReader</string>
+
+    <string name="home_subtitle">Seus documentos em um só lugar</string>
+    <string name="home_open_title">Abra um documento</string>
+    <string name="home_open_formats">TXT · Markdown · PDF · XML</string>
+    <string name="home_open_button">Abrir documento</string>
+
+    <string name="recent_title">Arquivos recentes</string>
+    <string name="recent_clear">Limpar</string>
+    <string name="recent_empty">Nenhum arquivo recente</string>
+    <string name="recent_clear_title">Limpar recentes?</string>
+    <string name="recent_clear_message">Os arquivos não serão apagados do aparelho.</string>
+    <string name="recent_removed">Removido dos recentes</string>
+    <string name="recent_subtitle">%1$s · %2$s</string>
+    <string name="recent_progress_percent">%1$d%%</string>
+    <string name="recent_completed">✓</string>
+    <string name="recent_progress_label">lido</string>
+
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_undo">Desfazer</string>
+
+    <string name="file_unavailable">Não foi possível acessar este arquivo. Ele foi removido dos recentes.</string>
+    <string name="unsupported_format">Formato não suportado ainda: %1$s</string>
+    <string name="unsupported_unknown">desconhecido</string>
+    <string name="import_failed">Não foi possível abrir este arquivo.</string>
+
+    <string name="cd_toggle_theme">Alternar tema</string>
+    <string name="cd_use_light_theme">Usar tema claro</string>
+    <string name="cd_use_dark_theme">Usar tema escuro</string>
+    <string name="cd_back">Voltar</string>
+
+    <string name="document_label">Documento</string>
+    <string name="viewer_retry">Tentar novamente</string>
+    <string name="viewer_error_access">Não foi possível acessar o documento.</string>
+    <string name="viewer_error_open">Não foi possível abrir o documento. Verifique se o arquivo ainda existe.</string>
+    <string name="viewer_error_format">Visualização deste formato ainda não implementada.</string>
+    <string name="viewer_truncated">— Arquivo muito grande: exibindo apenas os primeiros 2.000.000 de caracteres —</string>
+
+    <string name="type_text">Texto</string>
+    <string name="type_markdown">Markdown</string>
+    <string name="type_pdf">PDF</string>
+    <string name="type_xml">XML</string>
+    <string name="type_epub">EPUB</string>
+    <string name="type_odt">ODT</string>
+    <string name="type_unknown">Formato desconhecido</string>
+
+    <string name="settings_title">Configurações</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Escuro</string>
+    <string name="settings_text_size">Tamanho do texto</string>
+    <string name="settings_text_size_value">%1$d sp</string>
+    <string name="settings_keep_screen">Manter a tela ligada</string>
+    <string name="settings_keep_screen_desc">Enquanto você lê um documento</string>
+    <string name="settings_version">DocReader %1$s</string>
+    <string name="cd_search">Buscar</string>
+    <string name="cd_toc">Sumário</string>
+    <string name="cd_typography">Aparência do texto</string>
+    <string name="cd_more">Mais opções</string>
+    <string name="cd_search_next">Próximo resultado</string>
+    <string name="cd_search_previous">Resultado anterior</string>
+    <string name="cd_search_close">Fechar busca</string>
+    <string name="cd_delete_bookmark">Excluir marcador</string>
+    <string name="typography_label">Aa</string>
+
+    <string name="search_hint">Buscar no documento</string>
+    <string name="search_none">Sem resultados</string>
+    <string name="search_counter">%1$d/%2$d</string>
+
+    <string name="menu_add_bookmark">Adicionar marcador</string>
+    <string name="menu_bookmarks">Marcadores</string>
+    <string name="menu_go_to">Ir para…</string>
+
+    <string name="bookmark_added">Marcador adicionado</string>
+    <string name="bookmarks_title">Marcadores</string>
+    <string name="bookmarks_empty">Nenhum marcador neste documento</string>
+    <string name="bookmark_page">Página %1$d</string>
+    <string name="bookmark_position_label">Posição %1$d%%</string>
+
+    <string name="goto_title">Ir para posição</string>
+    <string name="goto_confirm">Ir</string>
+
+    <string name="toc_title">Sumário</string>
+
+    <string name="reading_title">Aparência</string>
+    <string name="reading_text_size">Tamanho do texto</string>
+    <string name="reading_font_family">Fonte</string>
+    <string name="reading_family_default">Padrão</string>
+    <string name="reading_family_serif">Serifa</string>
+    <string name="reading_family_mono">Mono</string>
+    <string name="reading_line_spacing">Espaçamento entre linhas</string>
+    <string name="reading_spacing_compact">Compacto</string>
+    <string name="reading_spacing_normal">Normal</string>
+    <string name="reading_spacing_wide">Amplo</string>
+    <string name="reading_margins">Margens</string>
+    <string name="reading_margin_narrow">Estreita</string>
+    <string name="reading_margin_medium">Média</string>
+    <string name="reading_margin_wide">Larga</string>
+    <string name="reading_theme">Tema de leitura</string>
+    <string name="reading_theme_auto">Auto</string>
+    <string name="reading_theme_light">Claro</string>
+    <string name="reading_theme_sepia">Sépia</string>
+    <string name="reading_theme_dark">Escuro</string>
 </resources>

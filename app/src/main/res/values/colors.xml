@@ -2,4 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="dr_primary">#4F46E5</color>
+    <color name="dr_on_primary">#FFFFFF</color>
+    <color name="dr_primary_container">#E0E7FF</color>
+    <color name="dr_on_primary_container">#1E1B4B</color>
+    <color name="dr_background">#F6F6FA</color>
+    <color name="dr_surface">#FFFFFF</color>
+    <color name="dr_on_surface">#1B1B1F</color>
+    <color name="dr_on_surface_variant">#5F6068</color>
+    <color name="dr_outline_variant">#E3E3EA</color>
+
+    <color name="spine_txt">#A3A8B0</color>
+    <color name="spine_md">#7F8FE0</color>
+    <color name="spine_pdf">#C9726E</color>
+    <color name="spine_xml">#CDA45F</color>
+    <color name="spine_other">#9E8DD4</color>
+
+    <bool name="dr_light_status_bar">true</bool>
 </resources>

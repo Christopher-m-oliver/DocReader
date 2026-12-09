@@ -1,8 +1,19 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.DocReader" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/dr_primary</item>
+        <item name="colorOnPrimary">@color/dr_on_primary</item>
+        <item name="colorPrimaryContainer">@color/dr_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/dr_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/dr_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/dr_on_primary_container</item>
+        <item name="colorSurface">@color/dr_surface</item>
+        <item name="colorOnSurface">@color/dr_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/dr_on_surface_variant</item>
+        <item name="colorOutlineVariant">@color/dr_outline_variant</item>
+        <item name="android:colorBackground">@color/dr_background</item>
+        <item name="android:windowBackground">@color/dr_background</item>
+        <item name="android:windowLightStatusBar">@bool/dr_light_status_bar</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 
     <style name="Theme.DocReader" parent="Base.Theme.DocReader" />

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dr_primary">#A5B4FC</color>
+    <color name="dr_on_primary">#1E1B4B</color>
+    <color name="dr_primary_container">#312E81</color>
+    <color name="dr_on_primary_container">#E0E7FF</color>
+    <color name="dr_background">#111116</color>
+    <color name="dr_surface">#1C1C24</color>
+    <color name="dr_on_surface">#ECECF1</color>
+    <color name="dr_on_surface_variant">#A1A1AA</color>
+    <color name="dr_outline_variant">#35353F</color>
+
+    <color name="spine_txt">#7C828C</color>
+    <color name="spine_md">#9AA8F0</color>
+    <color name="spine_pdf">#E08A86</color>
+    <color name="spine_xml">#E0BC78</color>
+    <color name="spine_other">#B5A6E6</color>
+
+    <bool name="dr_light_status_bar">false</bool>
+</resources>
