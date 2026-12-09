@@ -19,6 +19,25 @@ public interface RecentDocumentDao {
     )
     List<RecentDocument> getAll();
 
+    @Query("SELECT readingProgress FROM recent_documents WHERE uri = :uri LIMIT 1")
+    Float getProgress(String uri);
+
+    @Query("UPDATE recent_documents SET readingProgress = :progress WHERE uri = :uri")
+    void updateProgress(String uri, float progress);
+
+    @Query("UPDATE recent_documents SET lastOpenedAt = :openedAt WHERE uri = :uri")
+    void touch(String uri, long openedAt);
+
+    @Query("DELETE FROM recent_documents WHERE uri = :uri")
+    void deleteByUri(String uri);
+
+    @Query(
+            "DELETE FROM recent_documents WHERE id NOT IN (" +
+                    "SELECT id FROM recent_documents " +
+                    "ORDER BY lastOpenedAt DESC LIMIT :limit)"
+    )
+    void trim(int limit);
+
     @Query("DELETE FROM recent_documents")
     void deleteAll();
 }
