@@ -67,4 +67,4 @@ Para rodar os testes unitários:
 
 ## Autor
 
-Christopher
+Christopher Martins de Oliveira
