@@ -47,6 +47,11 @@ public class DocumentTypeResolver {
                 return DocumentType.TEXT;
             }
 
+            if (mimeType.equals("text/markdown") ||
+                    mimeType.equals("text/x-markdown")) {
+                return DocumentType.MARKDOWN;
+            }
+
             if (mimeType.equals("application/pdf")) {
                 return DocumentType.PDF;
             }

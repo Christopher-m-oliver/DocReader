@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_add_bookmark"
+        android:title="@string/menu_add_bookmark" />
+    <item
+        android:id="@+id/menu_bookmarks"
+        android:title="@string/menu_bookmarks" />
+    <item
+        android:id="@+id/menu_go_to"
+        android:title="@string/menu_go_to" />
+</menu>
